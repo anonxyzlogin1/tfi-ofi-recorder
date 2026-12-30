@@ -1,0 +1,28 @@
+# Once an hour: if no recording shift is running or queued, start one.
+# This restarts the chain if a handoff ever fails.
+name: watchdog
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restart recording if it stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          running=$(gh run list --workflow record.yml --status in_progress --json databaseId --jq length)
+          queued=$(gh run list --workflow record.yml --status queued --json databaseId --jq length)
+          echo "record shifts running: $running, queued: $queued"
+          if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
+            echo "No shift running; starting one."
+            gh workflow run record.yml --ref "${{ github.event.repository.default_branch }}"
+          fi
