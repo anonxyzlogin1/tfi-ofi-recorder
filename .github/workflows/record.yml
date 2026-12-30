@@ -1,0 +1,84 @@
+# Records Binance.US BTCUSDT TFI/OFI in back-to-back shifts.
+# A GitHub job can run at most 6 hours, so each shift records ~5h40m and starts
+# the next shift 10 minutes before it stops: the two overlap, so no minute is lost.
+# Each shift writes its own files under data/ and commits them when it ends.
+# Start the first shift once by hand: Actions tab > record > Run workflow.
+name: record
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  RECORD_SECONDS: "20400"    # 5h40m of recording per shift
+  HANDOFF_SECONDS: "600"     # start the next shift this long before this one stops
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Check that Binance.US answers from this runner
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://api.binance.us/api/v3/ping || true)
+          echo "Binance.US ping: HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Binance.US is not reachable from GitHub's runner (HTTP $code). Recording can't run here."
+            exit 1
+          fi
+
+      - name: Record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          START=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "START=$START" >> "$GITHUB_ENV"
+          mkdir -p data
+          rm -f /tmp/handed_off
+
+          # Start the next shift shortly before this one ends.
+          ( sleep $((RECORD_SECONDS - HANDOFF_SECONDS)) \
+            && gh workflow run record.yml --ref "$GITHUB_REF_NAME" \
+            && touch /tmp/handed_off ) &
+          HANDOFF_PID=$!
+
+          set +e
+          timeout --signal=TERM --kill-after=60 "$RECORD_SECONDS" \
+            python -u tfi_ofi.py \
+              --out "data/btc_tfi_ofi_$START.csv" \
+              --gap-log "data/gaps_$START.csv" \
+            2>&1 | tee "data/log_$START.txt"
+          set -e
+
+          # If the recorder stopped early (crash, network), start a new shift right away.
+          if [ ! -f /tmp/handed_off ]; then
+            kill "$HANDOFF_PID" 2>/dev/null || true
+            echo "Recorder stopped before the planned handoff; starting the next shift now."
+            gh workflow run record.yml --ref "$GITHUB_REF_NAME"
+          fi
+
+      - name: Commit this shift's data
+        if: always()
+        run: |
+          git config user.name  "tfi-recorder"
+          git config user.email "tfi-recorder@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "data: shift $START"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push the data after 5 tries."
+          exit 1
