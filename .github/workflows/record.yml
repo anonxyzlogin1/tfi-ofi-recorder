@@ -41,6 +41,9 @@ jobs:
       - name: Record
         env:
           GH_TOKEN: ${{ github.token }}
+          # Live feed for the Tenebrae dashboard. Off unless the TFI_INGEST_TOKEN secret is set.
+          TFI_INGEST_TOKEN: ${{ secrets.TFI_INGEST_TOKEN }}
+          TFI_INGEST_URL: https://tenebrae-bot-production.up.railway.app
         run: |
           START=$(date -u +%Y%m%dT%H%M%SZ)
           echo "START=$START" >> "$GITHUB_ENV"
@@ -53,6 +56,15 @@ jobs:
             && touch /tmp/handed_off ) &
           HANDOFF_PID=$!
 
+          # Send each new CSV row to the bot as it is written. Runs beside the recorder and
+          # never affects it: a failed send is skipped (the row is still saved to the CSV).
+          if [ -n "$TFI_INGEST_TOKEN" ]; then
+            ( tail -n +2 -F "data/btc_tfi_ofi_$START.csv" 2>/dev/null | while IFS= read -r line; do
+                curl -s -m 10 -o /dev/null -X POST -H "X-Ingest-Token: $TFI_INGEST_TOKEN" -H "Content-Type: text/csv" \
+                  --data-binary "$line" "$TFI_INGEST_URL/api/tfi/ingest" || true
+              done ) >/dev/null 2>&1 &
+          fi
+
           set +e
           timeout --signal=TERM --kill-after=60 "$RECORD_SECONDS" \
             python -u tfi_ofi.py \
@@ -60,6 +72,8 @@ jobs:
               --gap-log "data/gaps_$START.csv" \
             2>&1 | tee "data/log_$START.txt"
           set -e
+          sleep 5   # let the last row send before stopping the feed
+          pkill -f "tail -n .2 -F data/btc_tfi_ofi_" || true
 
           # If the recorder stopped early (crash, network), start a new shift right away.
           if [ ! -f /tmp/handed_off ]; then
