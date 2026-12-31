@@ -15,6 +15,7 @@ permissions:
 env:
   RECORD_SECONDS: "20400"    # 5h40m of recording per shift
   HANDOFF_SECONDS: "600"     # start the next shift this long before this one stops
+  STOP_AT: "2027-01-04T04:59:00Z"   # end of the test period (Jan 3, 11:59 PM New York): no recording after this
 
 jobs:
   record:
@@ -38,7 +39,15 @@ jobs:
             exit 1
           fi
 
+      - name: Stop if the test period is over
+        id: window
+        run: |
+          left=$(( $(date -u -d "$STOP_AT" +%s) - $(date -u +%s) ))
+          echo "seconds until $STOP_AT: $left"
+          if [ "$left" -le 60 ]; then echo "Test period ended at $STOP_AT; not recording."; echo "over=1" >> "$GITHUB_OUTPUT"; fi
+
       - name: Record
+        if: steps.window.outputs.over != '1'
         env:
           GH_TOKEN: ${{ github.token }}
           # Live feed for the Tenebrae dashboard. Off unless the TFI_INGEST_TOKEN secret is set.
@@ -50,11 +59,15 @@ jobs:
           mkdir -p data
           rm -f /tmp/handed_off
 
+          # Never record past STOP_AT; only hand off if the next shift would start before it.
+          LEFT=$(( $(date -u -d "$STOP_AT" +%s) - $(date -u +%s) ))
+          if [ "$LEFT" -lt "$RECORD_SECONDS" ]; then RECORD_SECONDS=$LEFT; LAST_SHIFT=1; echo "Last shift: stops at $STOP_AT."; fi
+
           # Start the next shift shortly before this one ends.
-          ( sleep $((RECORD_SECONDS - HANDOFF_SECONDS)) \
+          [ -z "$LAST_SHIFT" ] && ( sleep $((RECORD_SECONDS - HANDOFF_SECONDS)) \
             && gh workflow run record.yml --ref "$GITHUB_REF_NAME" \
             && touch /tmp/handed_off ) &
-          HANDOFF_PID=$!
+          HANDOFF_PID=${!:-0}
 
           # Send each new CSV row to the bot as it is written. Runs beside the recorder and
           # never affects it: a failed send is skipped (the row is still saved to the CSV).
@@ -76,7 +89,7 @@ jobs:
           pkill -f "tail -n .2 -F data/btc_tfi_ofi_" || true
 
           # If the recorder stopped early (crash, network), start a new shift right away.
-          if [ ! -f /tmp/handed_off ]; then
+          if [ ! -f /tmp/handed_off ] && [ -z "$LAST_SHIFT" ] && [ "$(date -u +%s)" -lt "$(( $(date -u -d "$STOP_AT" +%s) - 60 ))" ]; then
             kill "$HANDOFF_PID" 2>/dev/null || true
             echo "Recorder stopped before the planned handoff; starting the next shift now."
             gh workflow run record.yml --ref "$GITHUB_REF_NAME"
