@@ -1,0 +1,82 @@
+# Tick recorder for research: every Binance.US BTCUSDT top-of-book change and trade.
+# Back-to-back ~5h40m shifts like record.yml (overlapping by 10 min), each committing gzip'd CSVs
+# to data/ticks/ when it ends. Stops for good at TICKS_STOP_AT.
+# Start once by hand: Actions tab > ticks > Run workflow (the watchdog also starts it).
+name: ticks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  RECORD_SECONDS: "20400"
+  HANDOFF_SECONDS: "600"
+  TICKS_STOP_AT: "2027-01-10T04:59:00Z"   # Jan 9, 11:59 PM New York
+
+jobs:
+  ticks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Stop if the research period is over
+        id: window
+        run: |
+          left=$(( $(date -u -d "$TICKS_STOP_AT" +%s) - $(date -u +%s) ))
+          echo "seconds until $TICKS_STOP_AT: $left"
+          if [ "$left" -le 60 ]; then echo "over=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Record ticks
+        if: steps.window.outputs.over != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          START=$(date -u +%Y%m%dT%H%M%SZ)
+          echo "START=$START" >> "$GITHUB_ENV"
+          mkdir -p data/ticks
+          rm -f /tmp/handed_off
+          LEFT=$(( $(date -u -d "$TICKS_STOP_AT" +%s) - $(date -u +%s) ))
+          if [ "$LEFT" -lt "$RECORD_SECONDS" ]; then RECORD_SECONDS=$LEFT; LAST_SHIFT=1; fi
+
+          [ -z "$LAST_SHIFT" ] && ( sleep $((RECORD_SECONDS - HANDOFF_SECONDS)) \
+            && gh workflow run ticks.yml --ref "$GITHUB_REF_NAME" \
+            && touch /tmp/handed_off ) &
+          HANDOFF_PID=${!:-0}
+
+          set +e
+          timeout --signal=TERM --kill-after=60 "$RECORD_SECONDS" \
+            python -u tick_recorder.py --tag "$START" --outdir data/ticks \
+            2>&1 | tee "data/ticks/log_$START.txt"
+          set -e
+          gzip -9 data/ticks/book_$START.csv data/ticks/trades_$START.csv
+
+          if [ ! -f /tmp/handed_off ] && [ -z "$LAST_SHIFT" ] && [ "$(date -u +%s)" -lt "$(( $(date -u -d "$TICKS_STOP_AT" +%s) - 60 ))" ]; then
+            kill "$HANDOFF_PID" 2>/dev/null || true
+            echo "Tick recorder stopped early; starting the next shift now."
+            gh workflow run ticks.yml --ref "$GITHUB_REF_NAME"
+          fi
+
+      - name: Commit this shift's ticks
+        if: always()
+        run: |
+          git config user.name  "tfi-recorder"
+          git config user.email "tfi-recorder@users.noreply.github.com"
+          git add data/ticks/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "ticks: shift $START"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Could not push the ticks after 5 tries."
+          exit 1

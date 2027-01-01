@@ -1,4 +1,4 @@
-# Once an hour: if no recording shift is running or queued, start one.
+# Once an hour: if no recording shift is running or queued, start one (record.yml and ticks.yml).
 # This restarts the chain if a handoff ever fails.
 name: watchdog
 
@@ -26,4 +26,17 @@ jobs:
           if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
             echo "No shift running; starting one."
             gh workflow run record.yml --ref "${{ github.event.repository.default_branch }}"
+          fi
+
+      - name: Restart tick recording if it stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "$(date -u +%s)" -ge "$(date -u -d 2027-01-10T04:59:00Z +%s)" ]; then echo "Tick research period over; not restarting."; exit 0; fi
+          running=$(gh run list --workflow ticks.yml --status in_progress --json databaseId --jq length)
+          queued=$(gh run list --workflow ticks.yml --status queued --json databaseId --jq length)
+          echo "tick shifts running: $running, queued: $queued"
+          if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
+            gh workflow run ticks.yml --ref "${{ github.event.repository.default_branch }}"
           fi
