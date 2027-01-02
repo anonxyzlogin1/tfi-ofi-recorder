@@ -1,0 +1,240 @@
+2027-01-02 07:55:45,594 INFO recording ticks for BTCUSDT -> data/ticks/book_20270102T075545Z.csv, data/ticks/trades_20270102T075545Z.csv
+2027-01-02 07:55:46,124 INFO [trades] connected (#1)
+2027-01-02 07:55:46,125 INFO [depth] connected (#1)
+2027-01-02 07:55:47,199 INFO order book synchronized at update 3722910267
+2027-01-02 08:00:45,878 INFO 418 book rows, 421 trades so far
+2027-01-02 08:05:46,143 INFO 1060 book rows, 1119 trades so far
+2027-01-02 08:10:46,407 INFO 1590 book rows, 1652 trades so far
+2027-01-02 08:15:46,662 INFO 2109 book rows, 2046 trades so far
+2027-01-02 08:20:46,921 INFO 2622 book rows, 2471 trades so far
+2027-01-02 08:25:47,175 INFO 2982 book rows, 2770 trades so far
+2027-01-02 08:30:47,436 INFO 3340 book rows, 3001 trades so far
+2027-01-02 08:35:13,725 WARNING [trades] connection #1 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 08:35:15,388 INFO [trades] connected (#2)
+2027-01-02 08:35:15,612 WARNING trade stream: 15 aggTrade(s) missing (ids 34870000..34870014)
+2027-01-02 08:35:16,087 INFO backfilled 15 trade(s) (ids 34870000..34870014)
+2027-01-02 08:35:47,698 INFO 3673 book rows, 3221 trades so far
+2027-01-02 08:40:47,971 INFO 3990 book rows, 3445 trades so far
+2027-01-02 08:45:48,233 INFO 4279 book rows, 3617 trades so far
+2027-01-02 08:49:40,452 WARNING [trades] connection #2 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 08:49:42,166 INFO [trades] connected (#3)
+2027-01-02 08:49:44,895 WARNING trade stream: 12 aggTrade(s) missing (ids 34870585..34870596)
+2027-01-02 08:49:45,543 INFO backfilled 12 trade(s) (ids 34870585..34870596)
+2027-01-02 08:50:48,479 INFO 4560 book rows, 3823 trades so far
+2027-01-02 08:55:48,736 INFO 4893 book rows, 4036 trades so far
+2027-01-02 09:00:48,976 INFO 5245 book rows, 4232 trades so far
+2027-01-02 09:05:49,241 INFO 5643 book rows, 4530 trades so far
+2027-01-02 09:10:49,489 INFO 5957 book rows, 4738 trades so far
+2027-01-02 09:15:49,759 INFO 6284 book rows, 5171 trades so far
+2027-01-02 09:20:50,011 INFO 6651 book rows, 5654 trades so far
+2027-01-02 09:23:19,859 WARNING [trades] connection #3 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 09:23:21,328 INFO [trades] connected (#4)
+2027-01-02 09:24:05,143 WARNING [trades] connection #4 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 09:24:06,814 INFO [trades] connected (#5)
+2027-01-02 09:25:50,295 INFO 6895 book rows, 5806 trades so far
+2027-01-02 09:27:27,904 WARNING [trades] connection #5 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 09:27:29,225 INFO [trades] connected (#6)
+2027-01-02 09:30:50,583 INFO 7141 book rows, 5936 trades so far
+2027-01-02 09:32:03,481 WARNING [trades] connection #6 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 09:32:05,009 INFO [trades] connected (#7)
+2027-01-02 09:35:50,867 INFO 7424 book rows, 6050 trades so far
+2027-01-02 09:36:17,684 WARNING [trades] connection #7 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 09:36:19,208 INFO [trades] connected (#8)
+2027-01-02 09:38:13,098 WARNING [trades] connection #8 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 09:38:14,641 INFO [trades] connected (#9)
+2027-01-02 09:38:15,081 WARNING trade stream: 4 aggTrade(s) missing (ids 34872938..34872941)
+2027-01-02 09:38:15,697 INFO backfilled 4 trade(s) (ids 34872938..34872941)
+2027-01-02 09:40:51,128 INFO 7771 book rows, 6342 trades so far
+2027-01-02 09:45:51,398 INFO 8074 book rows, 6649 trades so far
+2027-01-02 09:46:46,653 WARNING [trades] connection #9 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 09:46:48,146 INFO [trades] connected (#10)
+2027-01-02 09:46:51,157 WARNING trade stream: 3 aggTrade(s) missing (ids 34873480..34873482)
+2027-01-02 09:46:51,732 INFO backfilled 3 trade(s) (ids 34873480..34873482)
+2027-01-02 09:49:09,093 WARNING [trades] connection #10 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 09:49:10,613 INFO [trades] connected (#11)
+2027-01-02 09:50:51,682 INFO 8340 book rows, 6813 trades so far
+2027-01-02 09:54:05,280 WARNING [trades] connection #11 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 09:54:06,652 INFO [trades] connected (#12)
+2027-01-02 09:54:18,995 WARNING trade stream: 1 aggTrade(s) missing (ids 34873728..34873728)
+2027-01-02 09:54:19,525 INFO backfilled 1 trade(s) (ids 34873728..34873728)
+2027-01-02 09:55:51,958 INFO 8595 book rows, 6939 trades so far
+2027-01-02 10:00:52,251 INFO 8936 book rows, 7195 trades so far
+2027-01-02 10:05:47,206 WARNING [trades] connection #12 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 10:05:48,783 INFO [trades] connected (#13)
+2027-01-02 10:05:52,515 INFO 9240 book rows, 7410 trades so far
+2027-01-02 10:10:52,773 INFO 9463 book rows, 7578 trades so far
+2027-01-02 10:15:53,047 INFO 9710 book rows, 7801 trades so far
+2027-01-02 10:19:35,772 WARNING [trades] connection #13 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 10:19:37,301 INFO [trades] connected (#14)
+2027-01-02 10:20:53,318 INFO 10438 book rows, 8114 trades so far
+2027-01-02 10:21:59,087 WARNING [trades] connection #14 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 10:22:00,544 INFO [trades] connected (#15)
+2027-01-02 10:25:53,577 INFO 10813 book rows, 8402 trades so far
+2027-01-02 10:30:53,842 INFO 11201 book rows, 8738 trades so far
+2027-01-02 10:35:54,107 INFO 11600 book rows, 8969 trades so far
+2027-01-02 10:40:54,386 INFO 11839 book rows, 9129 trades so far
+2027-01-02 10:45:54,656 INFO 12173 book rows, 9404 trades so far
+2027-01-02 10:46:35,885 WARNING [trades] connection #15 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 10:46:37,615 INFO [trades] connected (#16)
+2027-01-02 10:46:43,916 WARNING trade stream: 2 aggTrade(s) missing (ids 34876228..34876229)
+2027-01-02 10:46:44,473 INFO backfilled 2 trade(s) (ids 34876228..34876229)
+2027-01-02 10:50:54,934 INFO 12406 book rows, 9506 trades so far
+2027-01-02 10:55:31,656 WARNING [trades] connection #16 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 10:55:33,016 INFO [trades] connected (#17)
+2027-01-02 10:55:41,330 WARNING trade stream: 3 aggTrade(s) missing (ids 34876481..34876483)
+2027-01-02 10:55:41,820 INFO backfilled 3 trade(s) (ids 34876481..34876483)
+2027-01-02 10:55:55,198 INFO 12691 book rows, 9672 trades so far
+2027-01-02 10:57:17,560 WARNING [trades] connection #17 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 10:57:18,977 INFO [trades] connected (#18)
+2027-01-02 10:57:20,805 WARNING trade stream: 5 aggTrade(s) missing (ids 34876523..34876527)
+2027-01-02 10:57:21,399 INFO backfilled 5 trade(s) (ids 34876523..34876527)
+2027-01-02 11:00:55,469 INFO 12928 book rows, 9867 trades so far
+2027-01-02 11:01:33,612 WARNING [trades] connection #18 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 11:01:34,976 INFO [trades] connected (#19)
+2027-01-02 11:01:39,735 WARNING trade stream: 4 aggTrade(s) missing (ids 34876698..34876701)
+2027-01-02 11:01:40,270 INFO backfilled 4 trade(s) (ids 34876698..34876701)
+2027-01-02 11:03:39,556 WARNING [trades] connection #19 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 11:03:40,986 INFO [trades] connected (#20)
+2027-01-02 11:05:55,736 INFO 13280 book rows, 9997 trades so far
+2027-01-02 11:10:56,009 INFO 13536 book rows, 10147 trades so far
+2027-01-02 11:12:40,532 WARNING [trades] connection #20 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 11:12:41,834 INFO [trades] connected (#21)
+2027-01-02 11:13:55,085 WARNING [trades] connection #21 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 11:13:56,503 INFO [trades] connected (#22)
+2027-01-02 11:14:33,491 WARNING [trades] connection #22 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 11:14:35,044 INFO [trades] connected (#23)
+2027-01-02 11:14:43,036 WARNING trade stream: 5 aggTrade(s) missing (ids 34877033..34877037)
+2027-01-02 11:14:43,713 INFO backfilled 5 trade(s) (ids 34877033..34877037)
+2027-01-02 11:15:56,266 INFO 13710 book rows, 10225 trades so far
+2027-01-02 11:16:03,178 WARNING [trades] connection #23 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 11:16:04,918 INFO [trades] connected (#24)
+2027-01-02 11:16:12,654 WARNING trade stream: 3 aggTrade(s) missing (ids 34877047..34877049)
+2027-01-02 11:16:13,328 INFO backfilled 3 trade(s) (ids 34877047..34877049)
+2027-01-02 11:18:14,611 WARNING [trades] connection #24 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:18:16,163 INFO [trades] connected (#25)
+2027-01-02 11:18:24,560 WARNING trade stream: 4 aggTrade(s) missing (ids 34877088..34877091)
+2027-01-02 11:18:25,194 INFO backfilled 4 trade(s) (ids 34877088..34877091)
+2027-01-02 11:20:56,541 INFO 13941 book rows, 10329 trades so far
+2027-01-02 11:21:55,241 WARNING [trades] connection #25 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 11:21:56,898 INFO [trades] connected (#26)
+2027-01-02 11:22:03,289 WARNING trade stream: 4 aggTrade(s) missing (ids 34877165..34877168)
+2027-01-02 11:22:03,826 INFO backfilled 4 trade(s) (ids 34877165..34877168)
+2027-01-02 11:25:56,815 INFO 14188 book rows, 10531 trades so far
+2027-01-02 11:27:21,972 WARNING [trades] connection #26 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 11:27:23,389 INFO [trades] connected (#27)
+2027-01-02 11:28:35,422 WARNING [trades] connection #27 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 11:28:36,854 INFO [trades] connected (#28)
+2027-01-02 11:30:57,080 INFO 14442 book rows, 10636 trades so far
+2027-01-02 11:35:57,339 INFO 14680 book rows, 10822 trades so far
+2027-01-02 11:36:31,265 WARNING [trades] connection #28 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:36:32,784 INFO [trades] connected (#29)
+2027-01-02 11:36:35,526 WARNING trade stream: 4 aggTrade(s) missing (ids 34877646..34877649)
+2027-01-02 11:36:36,120 INFO backfilled 4 trade(s) (ids 34877646..34877649)
+2027-01-02 11:37:32,241 WARNING [trades] connection #29 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:37:33,757 INFO [trades] connected (#30)
+2027-01-02 11:37:40,457 WARNING trade stream: 7 aggTrade(s) missing (ids 34877673..34877679)
+2027-01-02 11:37:41,085 INFO backfilled 7 trade(s) (ids 34877673..34877679)
+2027-01-02 11:40:57,593 INFO 14883 book rows, 10907 trades so far
+2027-01-02 11:40:58,669 WARNING [trades] connection #30 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:41:00,223 INFO [trades] connected (#31)
+2027-01-02 11:45:57,860 INFO 15118 book rows, 11079 trades so far
+2027-01-02 11:48:06,041 WARNING [trades] connection #31 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:48:07,609 INFO [trades] connected (#32)
+2027-01-02 11:49:03,456 WARNING [trades] connection #32 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:49:04,972 INFO [trades] connected (#33)
+2027-01-02 11:50:41,777 WARNING [trades] connection #33 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 11:50:43,166 INFO [trades] connected (#34)
+2027-01-02 11:50:58,132 INFO 15278 book rows, 11166 trades so far
+2027-01-02 11:51:03,495 WARNING trade stream: 11 aggTrade(s) missing (ids 34877988..34877998)
+2027-01-02 11:51:04,159 INFO backfilled 11 trade(s) (ids 34877988..34877998)
+2027-01-02 11:52:16,997 WARNING [trades] connection #34 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:52:18,507 INFO [trades] connected (#35)
+2027-01-02 11:52:21,432 WARNING trade stream: 6 aggTrade(s) missing (ids 34878024..34878029)
+2027-01-02 11:52:21,949 INFO backfilled 6 trade(s) (ids 34878024..34878029)
+2027-01-02 11:55:58,402 INFO 15466 book rows, 11301 trades so far
+2027-01-02 11:57:09,679 WARNING [trades] connection #35 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 11:57:11,048 INFO [trades] connected (#36)
+2027-01-02 11:57:44,050 WARNING [trades] connection #36 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 11:57:45,379 INFO [trades] connected (#37)
+2027-01-02 11:58:40,828 WARNING [trades] connection #37 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 11:58:42,448 INFO [trades] connected (#38)
+2027-01-02 11:59:11,169 WARNING trade stream: 2 aggTrade(s) missing (ids 34878130..34878131)
+2027-01-02 11:59:11,701 INFO backfilled 2 trade(s) (ids 34878130..34878131)
+2027-01-02 11:59:44,171 WARNING [trades] connection #38 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 11:59:45,707 INFO [trades] connected (#39)
+2027-01-02 12:00:58,671 INFO 15683 book rows, 11324 trades so far
+2027-01-02 12:01:02,998 WARNING [trades] connection #39 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 12:01:04,446 INFO [trades] connected (#40)
+2027-01-02 12:03:10,585 WARNING [trades] connection #40 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 12:03:12,132 INFO [trades] connected (#41)
+2027-01-02 12:03:21,242 WARNING trade stream: 5 aggTrade(s) missing (ids 34878178..34878182)
+2027-01-02 12:03:21,800 INFO backfilled 5 trade(s) (ids 34878178..34878182)
+2027-01-02 12:04:04,423 WARNING [trades] connection #41 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 12:04:06,063 INFO [trades] connected (#42)
+2027-01-02 12:05:58,944 INFO 15906 book rows, 11429 trades so far
+2027-01-02 12:09:06,322 WARNING [trades] connection #42 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 12:09:07,903 INFO [trades] connected (#43)
+2027-01-02 12:09:40,906 WARNING [trades] connection #43 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 12:09:42,231 INFO [trades] connected (#44)
+2027-01-02 12:10:59,195 INFO 16089 book rows, 11500 trades so far
+2027-01-02 12:15:59,459 INFO 16322 book rows, 11709 trades so far
+2027-01-02 12:16:22,227 WARNING [trades] connection #44 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 12:16:23,673 INFO [trades] connected (#45)
+2027-01-02 12:20:27,992 WARNING [trades] connection #45 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 12:20:29,506 INFO [trades] connected (#46)
+2027-01-02 12:20:59,714 INFO 16493 book rows, 12084 trades so far
+2027-01-02 12:21:11,395 WARNING [trades] connection #46 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 12:21:12,792 INFO [trades] connected (#47)
+2027-01-02 12:24:15,590 WARNING [trades] connection #47 dropped (TimeoutError: ); reconnecting in 1.1 s
+2027-01-02 12:24:17,209 INFO [trades] connected (#48)
+2027-01-02 12:24:32,612 WARNING trade stream: 5 aggTrade(s) missing (ids 34879025..34879029)
+2027-01-02 12:24:33,307 INFO backfilled 5 trade(s) (ids 34879025..34879029)
+2027-01-02 12:25:53,916 WARNING [trades] connection #48 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 12:25:55,399 INFO [trades] connected (#49)
+2027-01-02 12:25:59,983 INFO 16693 book rows, 12236 trades so far
+2027-01-02 12:26:28,402 WARNING [trades] connection #49 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 12:26:29,973 INFO [trades] connected (#50)
+2027-01-02 12:26:31,782 WARNING trade stream: 1 aggTrade(s) missing (ids 34879058..34879058)
+2027-01-02 12:26:32,374 INFO backfilled 1 trade(s) (ids 34879058..34879058)
+2027-01-02 12:30:01,464 WARNING [trades] connection #50 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 12:30:02,923 INFO [trades] connected (#51)
+2027-01-02 12:30:07,164 WARNING trade stream: 2 aggTrade(s) missing (ids 34879212..34879213)
+2027-01-02 12:30:07,784 INFO backfilled 2 trade(s) (ids 34879212..34879213)
+2027-01-02 12:31:00,260 INFO 17069 book rows, 12496 trades so far
+2027-01-02 12:36:00,531 INFO 17356 book rows, 12733 trades so far
+2027-01-02 12:41:00,802 INFO 17711 book rows, 12950 trades so far
+2027-01-02 12:46:01,068 INFO 17986 book rows, 13110 trades so far
+2027-01-02 12:51:01,334 INFO 18230 book rows, 13204 trades so far
+2027-01-02 12:52:10,982 WARNING [trades] connection #51 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 12:52:12,665 INFO [trades] connected (#52)
+2027-01-02 12:55:39,773 WARNING [trades] connection #52 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 12:55:41,286 INFO [trades] connected (#53)
+2027-01-02 12:56:01,605 INFO 18459 book rows, 13285 trades so far
+2027-01-02 12:58:53,440 WARNING [trades] connection #53 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 12:58:55,126 INFO [trades] connected (#54)
+2027-01-02 12:59:59,631 WARNING [trades] connection #54 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 13:00:01,122 INFO [trades] connected (#55)
+2027-01-02 13:01:01,910 INFO 18691 book rows, 13375 trades so far
+2027-01-02 13:06:02,202 INFO 18991 book rows, 13528 trades so far
+2027-01-02 13:08:48,834 WARNING [trades] connection #55 dropped (TimeoutError: ); reconnecting in 1.2 s
+2027-01-02 13:08:50,545 INFO [trades] connected (#56)
+2027-01-02 13:09:02,882 WARNING trade stream: 1 aggTrade(s) missing (ids 34880389..34880389)
+2027-01-02 13:09:03,455 INFO backfilled 1 trade(s) (ids 34880389..34880389)
+2027-01-02 13:10:58,567 WARNING [trades] connection #56 dropped (TimeoutError: ); reconnecting in 1.0 s
+2027-01-02 13:11:00,037 INFO [trades] connected (#57)
+2027-01-02 13:11:02,498 INFO 19224 book rows, 13609 trades so far
+2027-01-02 13:13:31,157 WARNING [trades] connection #57 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-02 13:13:32,553 INFO [trades] connected (#58)
+2027-01-02 13:16:02,759 INFO 19448 book rows, 13670 trades so far
+2027-01-02 13:19:33,513 WARNING [trades] connection #58 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 13:19:35,153 INFO [trades] connected (#59)
+2027-01-02 13:19:49,112 WARNING trade stream: 1 aggTrade(s) missing (ids 34880571..34880571)
+2027-01-02 13:19:49,675 INFO backfilled 1 trade(s) (ids 34880571..34880571)
+2027-01-02 13:21:03,033 INFO 19683 book rows, 13777 trades so far
+2027-01-02 13:26:03,293 INFO 19905 book rows, 13971 trades so far
+2027-01-02 13:31:03,576 INFO 20136 book rows, 14144 trades so far
+2027-01-02 13:35:23,397 WARNING [trades] connection #59 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-02 13:35:24,804 INFO [trades] connected (#60)
+2027-01-02 13:35:32,772 WARNING trade stream: 4 aggTrade(s) missing (ids 34881083..34881086)
+2027-01-02 13:35:33,317 INFO backfilled 4 trade(s) (ids 34881083..34881086)
+2027-01-02 13:35:45,371 INFO stopped: 20380 book rows, 14272 trades
