@@ -1,0 +1,80 @@
+2027-01-01 20:55:10,240 INFO recording ticks for BTCUSDT -> data/ticks/book_20270101T205509Z.csv, data/ticks/trades_20270101T205509Z.csv
+2027-01-01 20:55:10,734 INFO [depth] connected (#1)
+2027-01-01 20:55:10,736 INFO [trades] connected (#1)
+2027-01-01 20:55:11,870 INFO order book synchronized at update 3718775091
+2027-01-01 21:00:10,508 INFO 430 book rows, 299 trades so far
+2027-01-01 21:05:10,782 INFO 850 book rows, 672 trades so far
+2027-01-01 21:10:11,047 INFO 2314 book rows, 1553 trades so far
+2027-01-01 21:15:11,298 INFO 3737 book rows, 2314 trades so far
+2027-01-01 21:20:11,543 INFO 5688 book rows, 3577 trades so far
+2027-01-01 21:25:11,819 INFO 7474 book rows, 4636 trades so far
+2027-01-01 21:30:12,073 INFO 8937 book rows, 5457 trades so far
+2027-01-01 21:35:12,334 INFO 10154 book rows, 6144 trades so far
+2027-01-01 21:40:12,600 INFO 11229 book rows, 6958 trades so far
+2027-01-01 21:45:12,875 INFO 13106 book rows, 8067 trades so far
+2027-01-01 21:50:13,145 INFO 14305 book rows, 8929 trades so far
+2027-01-01 21:55:13,408 INFO 15399 book rows, 9535 trades so far
+2027-01-01 22:00:13,676 INFO 16294 book rows, 10088 trades so far
+2027-01-01 22:05:13,942 INFO 17098 book rows, 10656 trades so far
+2027-01-01 22:10:14,204 INFO 17766 book rows, 11229 trades so far
+2027-01-01 22:15:14,469 INFO 18266 book rows, 11657 trades so far
+2027-01-01 22:20:14,732 INFO 18971 book rows, 12153 trades so far
+2027-01-01 22:25:15,006 INFO 19358 book rows, 12484 trades so far
+2027-01-01 22:30:15,271 INFO 19881 book rows, 12718 trades so far
+2027-01-01 22:35:15,534 INFO 20381 book rows, 13009 trades so far
+2027-01-01 22:37:49,959 WARNING [trades] connection #1 dropped (TimeoutError: ); reconnecting in 0.8 s
+2027-01-01 22:37:51,291 INFO [trades] connected (#2)
+2027-01-01 22:37:54,910 WARNING trade stream: 3 aggTrade(s) missing (ids 34823101..34823103)
+2027-01-01 22:37:55,509 INFO backfilled 3 trade(s) (ids 34823101..34823103)
+2027-01-01 22:40:15,806 INFO 21104 book rows, 13398 trades so far
+2027-01-01 22:45:16,060 INFO 22562 book rows, 14139 trades so far
+2027-01-01 22:50:16,308 INFO 24199 book rows, 14889 trades so far
+2027-01-01 22:55:16,563 INFO 25001 book rows, 15163 trades so far
+2027-01-01 23:00:16,815 INFO 25841 book rows, 15445 trades so far
+2027-01-01 23:05:17,091 INFO 26961 book rows, 15970 trades so far
+2027-01-01 23:10:17,353 INFO 27847 book rows, 16721 trades so far
+2027-01-01 23:15:17,617 INFO 28883 book rows, 17295 trades so far
+2027-01-01 23:20:17,862 INFO 30490 book rows, 18060 trades so far
+2027-01-01 23:25:18,110 INFO 31384 book rows, 18712 trades so far
+2027-01-01 23:30:18,365 INFO 32603 book rows, 19467 trades so far
+2027-01-01 23:35:18,613 INFO 33889 book rows, 20206 trades so far
+2027-01-01 23:40:18,874 INFO 34554 book rows, 20733 trades so far
+2027-01-01 23:45:19,135 INFO 35173 book rows, 21164 trades so far
+2027-01-01 23:50:19,412 INFO 35770 book rows, 21632 trades so far
+2027-01-01 23:55:19,685 INFO 36135 book rows, 21889 trades so far
+2027-01-01 23:57:21,623 WARNING [trades] connection #2 dropped (TimeoutError: ); reconnecting in 0.9 s
+2027-01-01 23:57:22,959 INFO [trades] connected (#3)
+2027-01-01 23:57:29,610 WARNING trade stream: 9 aggTrade(s) missing (ids 34831901..34831909)
+2027-01-01 23:57:30,148 INFO backfilled 9 trade(s) (ids 34831901..34831909)
+2027-01-02 00:00:19,969 INFO 36485 book rows, 22072 trades so far
+2027-01-02 00:05:20,218 INFO 37327 book rows, 22587 trades so far
+2027-01-02 00:10:20,495 INFO 38141 book rows, 23113 trades so far
+2027-01-02 00:15:20,753 INFO 39907 book rows, 24397 trades so far
+2027-01-02 00:20:21,017 INFO 41591 book rows, 25171 trades so far
+2027-01-02 00:25:21,275 INFO 43153 book rows, 25924 trades so far
+2027-01-02 00:30:21,535 INFO 45031 book rows, 26954 trades so far
+2027-01-02 00:35:21,806 INFO 46544 book rows, 27545 trades so far
+2027-01-02 00:40:22,064 INFO 47742 book rows, 28168 trades so far
+2027-01-02 00:45:22,318 INFO 49042 book rows, 28670 trades so far
+2027-01-02 00:50:22,587 INFO 50397 book rows, 29219 trades so far
+2027-01-02 00:55:22,852 INFO 51214 book rows, 29614 trades so far
+2027-01-02 01:00:23,112 INFO 51624 book rows, 30008 trades so far
+2027-01-02 01:05:23,369 INFO 52300 book rows, 30470 trades so far
+2027-01-02 01:10:23,648 INFO 53108 book rows, 31135 trades so far
+2027-01-02 01:15:23,908 INFO 53638 book rows, 31647 trades so far
+2027-01-02 01:20:24,173 INFO 54283 book rows, 32269 trades so far
+2027-01-02 01:25:24,437 INFO 54797 book rows, 32648 trades so far
+2027-01-02 01:30:24,712 INFO 55428 book rows, 33104 trades so far
+2027-01-02 01:35:24,975 INFO 55824 book rows, 33374 trades so far
+2027-01-02 01:40:25,240 INFO 56404 book rows, 33894 trades so far
+2027-01-02 01:45:25,528 INFO 56761 book rows, 34128 trades so far
+2027-01-02 01:50:25,802 INFO 57142 book rows, 34406 trades so far
+2027-01-02 01:55:26,085 INFO 57531 book rows, 34635 trades so far
+2027-01-02 02:00:26,339 INFO 57856 book rows, 34885 trades so far
+2027-01-02 02:05:26,611 INFO 58287 book rows, 35303 trades so far
+2027-01-02 02:10:26,865 INFO 58778 book rows, 35725 trades so far
+2027-01-02 02:15:27,153 INFO 59063 book rows, 35930 trades so far
+2027-01-02 02:20:27,416 INFO 59414 book rows, 36233 trades so far
+2027-01-02 02:25:27,689 INFO 59743 book rows, 36483 trades so far
+2027-01-02 02:30:27,971 INFO 60179 book rows, 36760 trades so far
+2027-01-02 02:35:09,886 INFO stopped: 60469 book rows, 37017 trades
